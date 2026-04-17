@@ -1,0 +1,20 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+
+# Local artifacts
+data/*.csv
+models/
+mlartifacts/
+mlflow.db
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
