@@ -16,7 +16,11 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     df = df.drop(columns=['Time', 'Amount'])
     return df
 
-def split_and_resample(df: pd.DataFrame):
+def split_and_resample(
+    df: pd.DataFrame,
+    save_scaler: bool = True,
+    scaler_path: str = "models/scaler.pkl",
+):
     X = df.drop(columns=['Class'])
     y = df['Class']
 
@@ -31,8 +35,9 @@ def split_and_resample(df: pd.DataFrame):
     X_train_res = scaler.fit_transform(X_train_res)
     X_test = scaler.transform(X_test)
 
-    os.makedirs("models", exist_ok=True)
-    joblib.dump(scaler, "models/scaler.pkl")
-    print("Scaler saved to models/scaler.pkl")
+    if save_scaler:
+        os.makedirs("models", exist_ok=True)
+        joblib.dump(scaler, scaler_path)
+        print(f"Scaler saved to {scaler_path}")
 
     return X_train_res, X_test, y_train_res, y_test, scaler

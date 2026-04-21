@@ -1,7 +1,6 @@
 import pandas as pd
 import numpy as np
-import pytest
-from src.preprocess import engineer_features, split_and_resample, load_data
+from src.preprocess import engineer_features, split_and_resample
 
 def make_dummy_df(n=1000):
     df = pd.DataFrame({
@@ -42,14 +41,14 @@ def test_amount_log_positive():
 def test_split_shapes():
     df = make_dummy_df()
     df = engineer_features(df)
-    X_train, X_test, y_train, y_test, scaler = split_and_resample(df)
+    X_train, X_test, y_train, y_test, scaler = split_and_resample(df, save_scaler=False)
     assert X_train.shape[0] > 0
     assert X_test.shape[0] > 0
 
 def test_smote_balances_classes():
     df = make_dummy_df()
     df = engineer_features(df)
-    X_train, X_test, y_train, y_test, scaler = split_and_resample(df)
+    X_train, X_test, y_train, y_test, scaler = split_and_resample(df, save_scaler=False)
     fraud = y_train.sum()
     normal = (y_train == 0).sum()
     assert fraud == normal

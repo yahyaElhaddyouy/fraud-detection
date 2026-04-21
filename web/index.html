@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morocco Card Fraud Guard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <main class="container">
+      <div class="lang-switch" aria-label="Language switcher">
+        <button id="lang-en" type="button" class="btn btn-soft lang-btn active">EN</button>
+        <button id="lang-fr" type="button" class="btn btn-soft lang-btn">FR</button>
+        <button id="lang-ar" type="button" class="btn btn-soft lang-btn">AR</button>
+      </div>
+      <header class="hero">
+        <p id="hero-eyebrow" class="eyebrow">Moroccan Payments Risk Engine</p>
+        <h1 id="hero-title">Morocco Card Fraud Guard</h1>
+        <p id="hero-subtitle" class="subtitle">
+          Analyze Moroccan card transactions with contextual risk signals and instant decision guidance.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="intake-title">Transaction Intake</h2>
+          <div class="toolbar">
+            <button id="mode-btn" type="button" class="btn btn-soft">Simple Mode</button>
+            <button id="sample-btn" type="button" class="btn btn-soft">Demo</button>
+            <button id="clear-btn" type="button" class="btn btn-soft">Reset</button>
+          </div>
+        </div>
+        <form id="assessment-form" class="stack">
+          <div id="group-card" class="field-group">
+            <h3 id="group-card-title">Card Details</h3>
+            <div class="grid"></div>
+          </div>
+          <div id="group-context" class="field-group">
+            <h3 id="group-context-title">Context</h3>
+            <div class="grid"></div>
+          </div>
+          <div id="group-behavior" class="field-group">
+            <h3 id="group-behavior-title">Behavior Signals</h3>
+            <div class="grid"></div>
+          </div>
+          <button id="submit-btn" type="submit" class="btn btn-primary">Assess Fraud Risk</button>
+        </form>
+      </section>
+
+      <section class="panel" id="result-panel" hidden>
+        <h2 id="result-title">Risk Outcome</h2>
+        <div class="metric-grid">
+          <article class="metric">
+            <p id="metric-risk-score-label" class="label">Risk Score</p>
+            <p id="risk-score" class="value">--</p>
+            <div class="progress">
+              <span id="risk-progress"></span>
+            </div>
+          </article>
+          <article class="metric">
+            <p id="metric-risk-band-label" class="label">Risk Band</p>
+            <p id="risk-band" class="value">--</p>
+          </article>
+          <article class="metric">
+            <p id="metric-decision-label" class="label">Decision</p>
+            <p id="decision" class="value">--</p>
+          </article>
+          <article class="metric">
+            <p id="metric-card-check-label" class="label">Card Check</p>
+            <p id="card-validity" class="value">--</p>
+          </article>
+        </div>
+
+        <div class="split">
+          <div>
+            <h3 id="reasons-title">Reasons</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th id="th-code">Code</th>
+                    <th id="th-points">Points</th>
+                    <th id="th-reason">Reason</th>
+                  </tr>
+                </thead>
+                <tbody id="reasons-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 id="actions-title">Recommended Actions</h3>
+            <ul id="actions-list" class="actions-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <p id="status" class="status" aria-live="polite"></p>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -2,25 +2,34 @@ name: fraud-detection-ci
 
 on: [push, pull_request]
 
+concurrency:
+  group: fraud-detection-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   ci:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Upgrade pip
+        run: python -m pip install --upgrade pip
 
       - name: Install dependencies
         run: |
-          pip install pandas scikit-learn xgboost imbalanced-learn mlflow joblib pytest ruff dill
+          pip install -r requirements.txt
 
       - name: Lint with ruff
-        run: ruff check src/ tests/
+        run: python -m ruff check src tests api
 
       - name: Run unit tests
-        run: pytest tests/test_preprocess.py -v
+        run: python -m pytest tests -v --maxfail=1
